@@ -1,0 +1,11 @@
+## Interface: 16001, 16002
+## Title: Forever Item Level
+## Notes: Equipment levels, inspection, tooltips and bags.
+## Version: 0.1.8
+## SavedVariables: ForeverItemLevelDB
+Core.lua
+ItemLevel.lua
+Panels.lua
+Inspect.lua
+Tooltips.lua
+Bags.lua

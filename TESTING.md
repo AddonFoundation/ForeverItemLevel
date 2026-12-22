@@ -1,0 +1,16 @@
+# Build 71542 in-game checklist
+
+These boxes are open until tested in WoW Forever. Record the build, client language, enabled addons, relevant settings and the first error stack for any failure.
+
+- [ ] Install the ZIP on a clean profile. Enable Lua errors with `/console scriptErrors 1`, then reload. Run `/fil status`. Confirm 0.1.8, interface 16001, no session errors and item/unit tooltip adapters. Repeat after upgrading a profile with non-default size, position, bank and mouseover settings.
+- [ ] Open the paper doll. Compare helm and main-hand labels with the first result of `/run local l=GetInventoryItemLink("player",16); if l then print(C_Item.GetDetailedItemLevelInfo(l)) end`. Repeat with slot 1. Equip and remove each item with the panel open and closed. Verify quality colors and no floating labels over empty slots or other character tabs.
+- [ ] Run `/run if GetAverageItemLevel then print(GetAverageItemLevel()) end`. Compare the second value, rounded to one decimal, with FIL and check which path status reports. Check a two-hander, weapon plus shield, dual wield, empty hand, ranged item and relic where available. Verify shirt/tabard changes do not change the fallback.
+- [ ] Hover an uncached item after login. Verify the resolved effective level and that incomplete data never produces a transient numerical average. Try two modified links for the same base item.
+- [ ] Hover a ring, trinket, one-hand weapon, two-hander, shield, ranged weapon and non-equipment item. Check positive, negative and zero differences and paired slot identity. Shift-compare, hover chat links, swap gear while hovering and repeatedly reopen tooltips. Look for duplicate native or FIL lines. Repeat in a second client language if available.
+- [ ] Open Inspect for a nearby player. Check pending then populated gear, swap targets rapidly, close and reopen, and cross inspect range before the reply. Verify the first player's numbers never appear on the second. Check a partially equipped and a wholly unequipped target.
+- [ ] Enable debug. Hover two players rapidly, move away before a reply, enter combat, hover an NPC, then return to the first player. Verify GUID-specific cache reuse, 120-second expiration and fresh results after a later inspection. Repeat with a manual inspect window open and another inspect addon active. Watch for blocked actions and Lua errors.
+- [ ] With Blizzard bags, test separate and combined views. Move an item between bags, sort, replace it with a consumable and empty the slot. Close, reopen and change layout. Repeat across bank pages and tabs. Check that disappearing or recycled buttons lose their labels.
+- [ ] Toggle each feature independently, including bags off/bank on and the reverse. Test size 8 and 24, each anchor and quality coloring off. Reload, verify persistence, then reset. Verify debug is off after reset.
+- [ ] Repeat with the normal addon set. Record unsupported layouts from status, UI scale, overlaps or errors. Save status output with the character panel, inspect and bank open during their respective checks.
+
+- [ ] Switch between icon, outside and custom styles on both paper dolls. Check weapon labels, the average above General (or lower-left fallback), upper-left bag levels and the gold tooltip line below the item name.
